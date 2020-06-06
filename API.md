@@ -1,4 +1,4 @@
 # API for developers working on [multilingual glossary frontend](https://github.com/UoaWDCC/WDCC_COVID-19_Multilingual_Glossary_Frontend)
 
 Current API:
-- /translations
+- [https://cmlgbackend.wdcc.co.nz/translations](https://github.com/UoaWDCC/WDCC_COVID-19_Multilingual_Glossary_Backend/wiki/API-translations)
