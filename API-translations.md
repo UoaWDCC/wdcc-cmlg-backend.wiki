@@ -19,7 +19,7 @@ JSON<br/>
 ]
 
 - Notes:
-  - It is guranteed that 18 translations will be returned for each word found in database. If a translation doesn't exist, `"name": "null"` is returned for that word object.
+  - It is guaranteed that 18 translations will be returned for each word found in database. If a translation doesn't exist, `"name": "null"` is returned for that word object.
   - The language available is in ascending order of language id as shown below: 
  ` zh_cn, pinyin, en_english, it_italiano, arabic, serbian, croatian, russian, de_german, hebrew, fr_french, hu_hungarian, slovak, es_spanish, portugues, turkce, gr_greek, romanian`
 
