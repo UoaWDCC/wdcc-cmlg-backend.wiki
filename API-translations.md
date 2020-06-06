@@ -50,9 +50,9 @@ JSON<br/>
 >   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_id": 4,   
 >   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_name": "it_italiano",   
 >    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "translation_id": 1   
->  &nbsp;&nbsp;&nbsp;&nbsp;   }, 
->   &nbsp;&nbsp;&nbsp;&nbsp;  {   
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "name": "null",   
+>  &nbsp;&nbsp;&nbsp;&nbsp;   },     
+>   &nbsp;&nbsp;&nbsp;&nbsp;  {     
+>    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "name": null,   
 >   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_id": 5,   
 >   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_name": "arabic",   
 >    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "translation_id": 1   
