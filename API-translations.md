@@ -1,22 +1,28 @@
 # Description：
-- This API is used to get different translations of some words searched by users. 
-- key-word is optional, if not given, all words in the database will be returned.
-- When given a key-word, the system looks for all words containing the search-key-word, then return all their translations.
+- This API is used to get different translations of words searched by users. 
+- The sequence parameter is required, it represents a number associated with each request to the endpoint.
+- The key-word is optional, if not given, the first 10 rows of words in the database will be returned.
+- When given a key-word, the system looks for all words containing the searched-key-word, then return all their translations.
 
-## URL: https://cmlgbackend.wdcc.co.nz/translations/{key-word}
+## URL: https://cmlgbackend.wdcc.co.nz/api/translations?sequence=xxx&word=xxx
 
 ## Return: 
 ### Type: 
 JSON<br/>
 ### Schema:
-> [   
-&nbsp;&nbsp;&nbsp;&nbsp;{   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name": "name of word in a specific language",   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"language_id": an integer between 1 and 18,   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"language_name": "name of the language",   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"translation_id": words with same translation id have the same meaning    
-&nbsp;&nbsp;&nbsp;&nbsp;}   
-]
+```
+{
+    "sequence": "integer that is unique to each request",
+    "data": [
+        {
+            "name": "name of word in a specific language",
+            "language_id": "an integer between 1 and 18",
+            "language_name": "name of the language",
+            "translation_id": "words with same translation id have the same meaning"
+        }
+    ]
+}
+```
 
 - Notes:
   - It is guaranteed that 18 translations will be returned for each word found in database. If a translation doesn't exist, `"name": null` is returned for that word object.
@@ -27,37 +33,47 @@ JSON<br/>
 ***
 
 ### Example：
-> [   
-> &nbsp;&nbsp;&nbsp;&nbsp;{     
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"name": "病毒",   
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "language_id": 1,  
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"language_name": "zh_cn",<br/>            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; "translation_id": 1            
->    &nbsp;&nbsp;&nbsp;&nbsp; },   
->   &nbsp;&nbsp;&nbsp;&nbsp;  {   
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "name": "bìngdú",   
->   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_id": 2,   
->   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_name": "pinyin",   
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "translation_id": 1      
->  &nbsp;&nbsp;&nbsp;&nbsp;   },    
->   &nbsp;&nbsp;&nbsp;&nbsp;  {   
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "name": "Virus",   
->   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_id": 3,   
->   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_name": "en_english",   
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "translation_id": 1   
->  &nbsp;&nbsp;&nbsp;&nbsp;   },  
->   &nbsp;&nbsp;&nbsp;&nbsp;  {   
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "name": "Virus",   
->   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_id": 4,   
->   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_name": "it_italiano",   
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "translation_id": 1   
->  &nbsp;&nbsp;&nbsp;&nbsp;   },     
->   &nbsp;&nbsp;&nbsp;&nbsp;  {     
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "name": null,   
->   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_id": 5,   
->   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;      "language_name": "arabic",   
->    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     "translation_id": 1   
->  &nbsp;&nbsp;&nbsp;&nbsp; }   
-> ]     
-
+```
+{
+    "sequence": "1",
+    "data": [
+        {
+            "name": "病毒",
+            "language_id": 1,
+            "language_name": "zh_cn",
+            "translation_id": 1
+        },
+        {
+            "name": "bìngdú",
+            "language_id": 2,
+            "language_name": "pinyin",
+            "translation_id": 1
+        },
+        {
+            "name": "Virus",
+            "language_id": 3,
+            "language_name": "en_english",
+            "translation_id": 1
+        },
+        {
+            "name": "Virus",
+            "language_id": 4,
+            "language_name": "it_italiano",
+            "translation_id": 1
+        },
+        {
+            "name": null,
+            "language_id": 4,
+            "language_name": "arabic",
+            "translation_id": 1
+        }
+    ]
+}  
+```
 ### No words found in database：
-> []
+```
+{
+    "sequence": "1",
+    "data": []
+}
+```
