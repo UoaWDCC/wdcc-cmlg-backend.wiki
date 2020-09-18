@@ -39,7 +39,7 @@ JSON<br/>
 ```
 {
     "sequence": "1",
-    "data": { [
+    "data": [
         {
             "name": "病毒",
             "language_id": 1,
@@ -71,18 +71,16 @@ JSON<br/>
             "translation_id": 1
         }
     ],
-    totalPageNum: 12
-  }
-
+    
+    “totalPageNum”: 12
 }  
 ```
 ### No words found in database：
 ```
 {
     "sequence": "1",
-    "data": {
-           data:[],
-           totalPageNum: 0
-    }
+    "data": data:[],
+    “totalPageNum”: “0”
+    
 }
 ```
