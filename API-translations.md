@@ -3,8 +3,10 @@
 - The sequence parameter is required, it represents a number associated with each request to the endpoint.
 - The key-word is optional, if not given, the first 10 rows of words in the database will be returned.
 - When given a key-word, the system looks for all words containing the searched-key-word, then return all their translations.
+- The pageNum parameter is required when displaying a certain number of rows per page. 
+- The pageRow parameter is optional. It's indicated the number of rows per page. The default value is 10. It will become "all" to display all data at once. 
 
-## URL: https://cmlgbackend.wdcc.co.nz/api/translations?sequence=xxx&word=xxx
+## URL: https://cmlgbackend.wdcc.co.nz/api/translations?sequence=xxx&word=xxx&pageNum=2&pageRow=all
 
 ## Return: 
 ### Type: 
@@ -20,7 +22,8 @@ JSON<br/>
             "language_name": "name of the language",
             "translation_id": "words with same translation id have the same meaning"
         }
-    ]
+    ],
+    totalPageNum: " the number of pages that are required for a certain number of rows"
 }
 ```
 
@@ -67,13 +70,14 @@ JSON<br/>
             "language_name": "arabic",
             "translation_id": 1
         }
-    ]
+    ],
+    totalPageNum: 12
 }  
 ```
 ### No words found in database：
 ```
 {
     "sequence": "1",
-    "data": []
+    "data": [],
 }
 ```
