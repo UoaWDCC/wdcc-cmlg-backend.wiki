@@ -23,7 +23,7 @@ JSON<br/>
             "translation_id": "words with same translation id have the same meaning"
         }
     ],
-    “totalPageNum”: " the number of pages that are required for a certain number of rows"
+    "totalPageNum": " the number of pages that are required for a certain number of rows"
 }
 ```
 
@@ -71,7 +71,7 @@ JSON<br/>
             "translation_id": 1
         }
     ],  
-    “totalPageNum”: 12
+    "totalPageNum": 12
 }  
 ```
 ### No words found in database：
@@ -79,6 +79,6 @@ JSON<br/>
 {
     "sequence": "1",
     "data": data:[],
-    “totalPageNum”: “0” 
+    "totalPageNum": "0"
 }
 ```
